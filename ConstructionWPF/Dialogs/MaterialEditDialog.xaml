@@ -1,0 +1,101 @@
+<Window x:Class="ConstructionWPF.Dialogs.MaterialEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование материала" 
+        Height="600" 
+        Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" 
+                   x:Name="DialogTitle"
+                   Text="Добавление материала" 
+                   Style="{StaticResource HeaderTextStyle}"
+                   Margin="0,0,0,20"/>
+
+        <!-- Форма -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Название -->
+                <Label Grid.Row="0" Grid.Column="0" Content="Название *" Style="{StaticResource LabelStyle}"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameTextBox" Style="{StaticResource TextBoxStyle}"/>
+
+                <!-- Артикул -->
+                <Label Grid.Row="1" Grid.Column="0" Content="Артикул *" Style="{StaticResource LabelStyle}"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="ArticleTextBox" Style="{StaticResource TextBoxStyle}"/>
+
+                <!-- Категория -->
+                <Label Grid.Row="2" Grid.Column="0" Content="Категория *" Style="{StaticResource LabelStyle}"/>
+                <ComboBox Grid.Row="2" Grid.Column="1" x:Name="CategoryComboBox" Style="{StaticResource ComboBoxStyle}"/>
+
+                <!-- Ед. изм. -->
+                <Label Grid.Row="3" Grid.Column="0" Content="Ед. изм." Style="{StaticResource LabelStyle}"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="UnitTextBox" Style="{StaticResource TextBoxStyle}"/>
+
+                <!-- Текущий остаток -->
+                <Label Grid.Row="4" Grid.Column="0" Content="Текущий остаток" Style="{StaticResource LabelStyle}"/>
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="StockTextBox" Style="{StaticResource TextBoxStyle}"/>
+
+                <!-- Мин. остаток -->
+                <Label Grid.Row="5" Grid.Column="0" Content="Мин. остаток" Style="{StaticResource LabelStyle}"/>
+                <TextBox Grid.Row="5" Grid.Column="1" x:Name="MinStockTextBox" Style="{StaticResource TextBoxStyle}"/>
+
+                <!-- Цена за ед. -->
+                <Label Grid.Row="6" Grid.Column="0" Content="Цена за ед. (₽)" Style="{StaticResource LabelStyle}"/>
+                <TextBox Grid.Row="6" Grid.Column="1" x:Name="PriceTextBox" Style="{StaticResource TextBoxStyle}"/>
+
+                <!-- ✅ Поставщик -->
+                <Label Grid.Row="7" Grid.Column="0" Content="Поставщик" Style="{StaticResource LabelStyle}"/>
+                <ComboBox Grid.Row="7" Grid.Column="1" x:Name="SupplierComboBox" Style="{StaticResource ComboBoxStyle}"/>
+
+                <!-- Описание -->
+                <Label Grid.Row="8" Grid.Column="0" Content="Описание" Style="{StaticResource LabelStyle}"/>
+                <TextBox Grid.Row="8" Grid.Column="1" x:Name="DescriptionTextBox" 
+                         Style="{StaticResource TextBoxStyle}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         MinHeight="60"/>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="BtnCancel" 
+                    Content="Отмена" 
+                    Style="{StaticResource SecondaryButton}"
+                    Click="BtnCancel_Click"
+                    Width="100"
+                    Margin="0,0,10,0"/>
+            <Button x:Name="BtnSave" 
+                    Content="Сохранить" 
+                    Style="{StaticResource PrimaryButton}"
+                    Click="BtnSave_Click"
+                    Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>

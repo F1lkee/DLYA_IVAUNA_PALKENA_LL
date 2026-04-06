@@ -1,0 +1,84 @@
+<UserControl x:Class="ConstructionWPF.Views.GanttChartView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1200">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <TextBlock Text="Проект:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+            <ComboBox x:Name="ProjectCombo" Width="250" Margin="0,0,20,0"
+                      DisplayMemberPath="Name" SelectedValuePath="Id"
+                      SelectionChanged="ProjectCombo_SelectionChanged"/>
+            <Button Content="🔄 Обновить" Click="RefreshButton_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,10,0"/>
+            <Button Content="📊 Критический путь" Click="CriticalPathButton_Click" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0"/>
+            <Button Content="📥 Отчёт Excel" Click="ExportButton_Click" Style="{StaticResource SecondaryButton}"/>
+            <CheckBox x:Name="ShowCriticalPathCheck" Content="Показать критический путь" VerticalAlignment="Center" Margin="20,0,0,0"/>
+        </StackPanel>
+
+        <!-- Диаграмма Ганта -->
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <Grid x:Name="GanttGrid" Margin="10">
+                <Grid.ColumnDefinitions>
+                    <!-- Левая панель: список задач -->
+                    <ColumnDefinition Width="350" MinWidth="300"/>
+                    <!-- Разделитель -->
+                    <ColumnDefinition Width="5"/>
+                    <!-- Правая панель: временная шкала -->
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левая панель: Список задач -->
+                <Border Grid.Column="0" BorderBrush="#E0E0E0" BorderThickness="1" Background="White">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Заголовок -->
+                        <Border Grid.Row="0" Background="#1976D2">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="60"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="#" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="Название этапа" Foreground="White" FontWeight="Bold" VerticalAlignment="Center" Margin="5,0"/>
+                                <TextBlock Grid.Column="2" Text="Прогресс" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <!-- Список -->
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="TaskListPanel"/>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- Разделитель -->
+                <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="#E0E0E0"/>
+
+                <!-- Правая панель: Временная шкала -->
+                <Border Grid.Column="2" BorderBrush="#E0E0E0" BorderThickness="1" Background="White">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Шкала времени -->
+                        <Canvas x:Name="TimelineHeader" Grid.Row="0" Background="#F5F5F5" Height="35"/>
+                        <!-- Полоски Ганта -->
+                        <Canvas x:Name="GanttBarsCanvas" Grid.Row="1" ClipToBounds="True"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

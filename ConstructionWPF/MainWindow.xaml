@@ -1,0 +1,267 @@
+<Window x:Class="ConstructionWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Система управления строительными проектами" 
+        Height="800" 
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F0F0">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель с заголовком -->
+        <Border Grid.Row="0" Background="#007ACC" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="🏗️" FontSize="28" Margin="0,0,10,0"/>
+                    <TextBlock Text="Construction Manager" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Foreground="White"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Text="{Binding CurrentDate}" 
+                               Foreground="White" 
+                               FontSize="14"
+                               VerticalAlignment="Center"
+                               Margin="0,0,20,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Основное содержимое -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Боковое меню -->
+            <Border Grid.Column="0" Background="#2C3E50" Padding="10">
+                <StackPanel>
+                    <TextBlock Text="ГЛАВНОЕ МЕНЮ" 
+                               Foreground="#95A5A6" 
+                               FontSize="12" 
+                               FontWeight="Bold"
+                               Margin="10,10,0,15"/>
+
+                    <!-- Кнопка Проекты -->
+                    <Button x:Name="BtnProjects" 
+                            Click="BtnProjects_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📋" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Проекты" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Кнопка Клиенты -->
+                    <Button x:Name="BtnClients" 
+                            Click="BtnClients_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="👥" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Клиенты" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Кнопка Подрядчики -->
+                    <Button x:Name="BtnContractors" 
+                            Click="BtnContractors_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔧" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Подрядчики" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Кнопка Сотрудники -->
+                    <Button x:Name="BtnEmployees" 
+                            Click="BtnEmployees_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="👷" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Сотрудники" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Кнопка Материалы -->
+                    <Button x:Name="BtnMaterials"
+                            Click="BtnMaterials_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📦" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Материалы" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Separator Margin="10,20" Background="#34495E"/>
+
+                    <TextBlock Text="УПРАВЛЕНИЕ"
+                               Foreground="#95A5A6"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Margin="10,0,0,15"/>
+
+                    <!-- Кнопка Диаграмма Ганта -->
+                    <Button x:Name="BtnGantt"
+                            Click="BtnGantt_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Диаграмма Ганта" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Кнопка Зависимости -->
+                    <Button x:Name="BtnDependencies"
+                            Click="BtnDependencies_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔗" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Зависимости" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Кнопка КС-2/КС-3 -->
+                    <Button x:Name="BtnKS2"
+                            Click="BtnKS2_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📝" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Акты КС-2/КС-3" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Кнопка Движение материалов -->
+                    <Button x:Name="BtnMaterialMovements"
+                            Click="BtnMaterialMovements_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🚚" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Движение материалов" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Separator Margin="10,20" Background="#34495E"/>
+
+                    <TextBlock Text="ОТЧЁТЫ"
+                               Foreground="#95A5A6"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Margin="10,0,0,15"/>
+
+                    <!-- Кнопка Аналитика -->
+                    <Button x:Name="BtnAnalytics"
+                            Click="BtnAnalytics_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📈" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Аналитика и прогнозы" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Кнопка Статистика -->
+                    <Button x:Name="BtnStatistics"
+                            Click="BtnStatistics_Click"
+                            Style="{StaticResource {x:Type Button}}"
+                            Background="Transparent"
+                            Foreground="White"
+                            HorizontalContentAlignment="Left"
+                            Padding="15,12"
+                            Margin="0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Статистика" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Область контента -->
+            <Grid Grid.Column="1" Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовок страницы -->
+                <TextBlock x:Name="PageTitle" 
+                           Grid.Row="0"
+                           Text="Панель управления" 
+                           Style="{StaticResource HeaderTextStyle}"/>
+
+                <!-- Контентная область -->
+                <Border Grid.Row="1" 
+                        Style="{StaticResource CardBorder}"
+                        Background="White">
+                    <ContentControl x:Name="MainContent"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
